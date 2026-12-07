@@ -1,0 +1,37 @@
+{
+  "paths": {
+    "output_root": "./results"
+  },
+  "inputs": {
+    "dl_main": "data/DL-W1F12.csv",
+    "dl_gcn0": "prepared/dl_counts/gcn0_str.csv",
+    "dl_g0g0": "prepared/dl_counts/G0G0_str.csv",
+    "dl_rare_struids": "prepared/dl_rare_struids.json",
+    "fd_main": "prepared/fd_main.csv",
+    "fd_gcn0": "prepared/fd_counts/gcn0_str.csv",
+    "fd_g0g0": "prepared/fd_counts/G0G0_str.csv",
+    "fd_gcn1": "prepared/fd_counts/GCN1_str.csv",
+    "fd_exclude_struids": "prepared/fd_exclude_struids.json",
+    "fd_uncovered_struids": "prepared/fd_uncovered_struids.json",
+    "fd_holdout_pairs": "data/FD_DL_best_pairs.csv",
+    "holdout_reference": "data/DL-W1F12.csv",
+    "gcn0_vocabulary": "./gcn_lib/GCN0_lib.pkl",
+    "g0g0_vocabulary": "./gcn_lib/GCN0_GCN0H_lib.pkl",
+    "gcn1_vocabulary": "./gcn_lib/GCN1_lib.json"
+  },
+  "columns": {
+    "struid": "struid",
+    "dl_e_ccm": "E_CCM",
+    "dl_e_ccb": "E_CCB",
+    "dl_tae_m062x": "TAE_M062X",
+    "dl_tae_ccm": "TAE_CCM",
+    "dl_tae_w1f12": "TAE_W1-F12",
+    "fd_e_m062x": "E_M062X",
+    "fd_e_ccsdt": "E_CCSD(T)",
+    "fd_tae_m062x": "TAE_M062X",
+    "fd_tae_ccsdt": "TAE_CCSD(T)",
+    "pair_dl_struid": "dl_struid",
+    "pair_fd_struid": "best_fd_struid",
+    "pair_retained_in_training": "retained_in_holdout_training"
+  }
+}

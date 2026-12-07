@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+config.json
+results/
+runs/
+
+# Local data and generated files in the README examples
+/data/
+/prepared/
+/sdf/
+/conformer_results/
