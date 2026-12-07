@@ -15,9 +15,9 @@
     "fd_uncovered_struids": "prepared/fd_uncovered_struids.json",
     "fd_holdout_pairs": "data/FD_DL_best_pairs.csv",
     "holdout_reference": "data/DL-W1F12.csv",
-    "gcn0_vocabulary": "./gcn_lib/GCN0_lib.pkl",
-    "g0g0_vocabulary": "./gcn_lib/GCN0_GCN0H_lib.pkl",
-    "gcn1_vocabulary": "./gcn_lib/GCN1_lib.json"
+    "gcn0_vocabulary": "./gcn/GCN0_lib.pkl",
+    "g0g0_vocabulary": "./gcn/GCN0_GCN0H_lib.pkl",
+    "gcn1_vocabulary": "./gcn/GCN1_lib.json"
   },
   "columns": {
     "struid": "struid",

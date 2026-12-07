@@ -47,15 +47,15 @@ The coefficient files reproduce final-model predictions, not the models fitted i
 
 ## Prepare inputs
 
-**Environment.** In a fresh Python 3.12 environment on Linux or WSL, run the following from the repository root. [requirements-reproduce.txt](requirements-reproduce.txt) lists the reference fitting environment; [requirements.txt](requirements.txt) gives broader version ranges. Results may differ slightly between numerical libraries.
+**Environment.** In a fresh Python 3.12 environment on Linux or WSL, run the following from the repository root. [requirements.txt](requirements.txt) lists the dependencies for the reference fitting environment. Results may differ slightly between numerical libraries.
 
 ~~~bash
-python -m pip install -r requirements-reproduce.txt
+python -m pip install -r requirements.txt
 cp config.example.json config.json
 python run.py list
 ~~~
 
-**Configuration.** In your copy of [config.example.json](config.example.json), set `inputs` to your file locations and `paths.output_root` to a new or empty directory. Relative paths start at the directory containing `config.json`. With the example unchanged, place the extracted Zenodo files and the standalone pair CSV in `data/`. Use `prepared/` for the FD energy table, the three ID lists and the encoder's `fd_counts/` and `dl_counts/` directories. `gcn_lib/` comes with the code; `results/` is created by the fit. These directories are relative to `config.json`, not required names. If you rename source columns, update `columns`; the defaults already match the released energy and pair tables.
+**Configuration.** In your copy of [config.example.json](config.example.json), set `inputs` to your file locations and `paths.output_root` to a new or empty directory. Relative paths start at the directory containing `config.json`. With the example unchanged, place the extracted Zenodo files and the standalone pair CSV in `data/`. Use `prepared/` for the FD energy table, the three ID lists and the encoder's `fd_counts/` and `dl_counts/` directories. The encoder and its three vocabularies are in [gcn/](gcn/); `results/` is created by the fit. These directories are relative to `config.json`, not required names. If you rename source columns, update `columns`; the defaults already match the released energy and pair tables.
 
 ### Energy tables
 
@@ -71,10 +71,10 @@ Supply all energy columns in **Hartree**. Join files within each dataset by inte
 
 Prepare one SDF per structure from `FD25CC-E.xyz` (FD) or `DL-W1F12_M.xyz` (DL). XYZ-to-SDF conversion is not included: the SDF must explicitly represent hydrogen atoms and their bonds and preserve the molecular connectivity. The encoder reads this graph; it does not reconstruct or verify a reference graph from coordinates.
 
-[gcn_encoding.py](gcn_encoding.py) reads a CSV with a column named `struid`. For example, if your prepared FD table is `prepared/fd_main.csv` and your files are named like `fd25cc_000000000046.sdf`:
+[gcn_encoding.py](gcn/gcn_encoding.py) reads a CSV with a column named `struid`. For example, if your prepared FD table is `prepared/fd_main.csv` and your files are named like `fd25cc_000000000046.sdf`:
 
 ~~~bash
-python gcn_encoding.py --main-csv prepared/fd_main.csv --sdf-dir sdf/fd \
+python gcn/gcn_encoding.py --main-csv prepared/fd_main.csv --sdf-dir sdf/fd \
   --sdf-pattern 'fd25cc_{struid:012d}.sdf' --output-dir prepared/fd_counts
 ~~~
 
@@ -85,7 +85,7 @@ For DL, use `--main-csv data/DL-W1F12.csv --sdf-dir sdf/dl --output-dir prepared
 | `fd_gcn0`, `dl_gcn0` | The respective dataset's `gcn0_str.csv`: 31 GCN0 count columns |
 | `fd_g0g0`, `dl_g0g0` | `G0G0_str.csv`: 320 GCN0–GCN0 count columns |
 | `fd_gcn1` | FD's `GCN1_str.csv`: 13,332 columns including H. The example reads the encoder's CSV directly and builds the sparse matrix in memory. The paper used a precomputed CSR `.npz` file; both input formats use the same default solver. No DL GCN1 input is needed for fitting. |
-| `gcn0_vocabulary`, `g0g0_vocabulary`, `gcn1_vocabulary` | Use the files in [gcn_lib/](gcn_lib/) in their supplied order. The two pickle files should be loaded only from a trusted source. |
+| `gcn0_vocabulary`, `g0g0_vocabulary`, `gcn1_vocabulary` | Use the files in [gcn/](gcn/) in their supplied order. The two pickle files should be loaded only from a trusted source. |
 
 Each count table contains the ID and nonnegative integer counts. Check a known structure before encoding the full collection; the water example gives the expected GCN0 and bond counts. Allow at least 5.1 GB of disk space for the FD GCN1 CSV alone. Calibration reads it in chunks.
 
@@ -157,7 +157,7 @@ The inputs must contain the same unique structure IDs. Choose an output director
 
 ## Code, citation and licence
 
-[GCN.py](GCN.py) defines the descriptors. Each workflow is in [tasks/](tasks/): see [labels.py](tasks/labels.py) for full-DL training and FD label generation, and [holdout.py](tasks/holdout.py) for the matched split, support checks and test evaluation; [core/](core/) contains the input, fitting, validation and reporting routines they share. `mol.py` runs separately from `run.py all`.
+[GCN.py](gcn/GCN.py) defines the descriptors. Each workflow is in [tasks/](tasks/): see [labels.py](tasks/labels.py) for full-DL training and FD label generation, and [holdout.py](tasks/holdout.py) for the matched split, support checks and test evaluation; [core/](core/) contains the input, fitting, validation and reporting routines they share. `mol.py` runs separately from `run.py all`.
 
 To cite the software, use Jianing Tu, *FD25CC-E: GCN encoding and energy prediction*, version 1.0.0. Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff).
 

@@ -1,9 +1,0 @@
-# Numerical environment used for the selected 2026-11-25 fit (Python 3.12.7).
-numpy==1.26.4
-scipy==1.16.1
-pandas==2.3.2
-scikit-learn==1.7.1
-matplotlib==3.10.6
-rdkit==2025.3.6
-tqdm==4.67.1
-threadpoolctl>=3.1,<4

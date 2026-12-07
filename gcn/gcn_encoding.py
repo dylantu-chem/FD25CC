@@ -18,7 +18,10 @@ from typing import Iterable, Sequence
 import pandas as pd
 from tqdm import tqdm
 
-from GCN import GCN_Encoding
+if __package__:
+    from .GCN import GCN_Encoding
+else:  # Direct execution: python gcn/gcn_encoding.py
+    from GCN import GCN_Encoding
 
 
 def _load_pickle_vocabulary(path: Path, label: str) -> list[str]:
@@ -222,8 +225,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--gcn-lib-dir",
         type=Path,
-        default=Path(__file__).resolve().parent / "gcn_lib",
-        help="canonical vocabulary directory (default: ./gcn_lib)",
+        default=Path(__file__).resolve().parent,
+        help="canonical vocabulary directory (default: beside this script)",
     )
     parser.add_argument(
         "--sdf-pattern",

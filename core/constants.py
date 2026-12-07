@@ -26,4 +26,4 @@ SAME_CONFORMER_RMSD_ANGSTROM = 0.015
 
 CORE_DIR = Path(__file__).resolve().parent
 CODE_DIR = CORE_DIR.parent
-DEFAULT_GCN_LIB_DIR = CODE_DIR / "gcn_lib"
+DEFAULT_GCN_LIB_DIR = CODE_DIR / "gcn"
